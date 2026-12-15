@@ -59,6 +59,8 @@ jobs:
       - name: Build plugin
         working-directory: gerrit
         run: |
+          # The Android SDK was removed above; stop rules_android from looking for it.
+          unset ANDROID_HOME ANDROID_SDK_ROOT ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_LATEST_HOME
           bazelisk build \
             --disk_cache="$HOME/.cache/bazel-disk" \
             --repository_cache="$HOME/.cache/bazel-repo" \
